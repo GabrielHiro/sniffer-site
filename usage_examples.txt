@@ -1,0 +1,47 @@
+# Exemplos de Uso do Camera Port Scanner
+
+## COMANDOS PRINCIPAIS
+
+1. ESCANEAMENTO RÁPIDO (Recomendado para começar):
+   go run main.go -host=ycxcctv8.eicp.net -common
+   → Escaneia apenas portas comuns de câmeras (80, 554, 8080, etc.)
+
+2. ESCANEAMENTO DE RANGE ESPECÍFICO:
+   go run main.go -host=ycxcctv8.eicp.net -start=8000 -end=8999
+   → Escaneia portas de 8000 a 8999 (comum para interfaces web)
+
+3. ESCANEAMENTO COM TIMEOUT MAIOR:
+   go run main.go -host=ycxcctv8.eicp.net -common -timeout=5s
+   → Útil para conexões lentas ou instáveis
+
+4. ESCANEAMENTO COM MENOS THREADS:
+   go run main.go -host=ycxcctv8.eicp.net -common -threads=20
+   → Reduz carga na rede, mais estável
+
+5. ESCANEAMENTO COMPLETO (CUIDADO - PODE DEMORAR):
+   go run main.go -host=ycxcctv8.eicp.net -start=1 -end=65535 -threads=50
+   → Escaneia todas as portas possíveis
+
+## TIPOS DE SERVIÇOS QUE VOCÊ PODE ENCONTRAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Porta 80     → Interface web HTTP
+Porta 443    → Interface web HTTPS
+Porta 554    → Stream RTSP (para VLC, etc.)
+Porta 8000-8999 → Interfaces web alternativas
+Porta 9000-9999 → Interfaces web alternativas
+Porta 1935   → Stream RTMP
+Porta 37777  → DVR Dahua
+
+## COMO TESTAR AS PORTAS ENCONTRADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+→ Para portas HTTP (80, 8xxx): http://ycxcctv8.eicp.net:PORTA/
+→ Para HTTPS (443): https://ycxcctv8.eicp.net:PORTA/
+→ Para RTSP (554): rtsp://ycxcctv8.eicp.net:PORTA/ (usar VLC)
+
+## DICAS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Sempre comece com -common para escaneamento rápido
+✓ Se encontrar muitas portas 8xxx, teste uma por uma
+✓ Câmeras podem ter login padrão (admin/admin, admin/123456)
+✓ Algumas podem estar protegidas por senha
+✓ URLs comuns: /, /admin, /web, /login, /index.html
